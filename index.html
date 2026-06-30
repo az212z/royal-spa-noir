@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رويال سبا | Royal Spa · المدينة المنورة</title>
+<meta name="description" content="رويال سبا، وجهة العناية الفاخرة في المدينة المنورة. مساج، حمام مغربي، عناية بالبشرة، باديكير وباقات. تقييم 4.5 من 1099. احجز عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0C0E14; --bg-2:#11141C; --panel:#161A24; --ivory:#ECEAE2; --ivory-soft:#A9A89F;
+  --gold:#C9A24B; --gold-2:#E4C57E; --navy:#1A2A45; --line:rgba(236,234,226,.12);
+  --shadow:0 30px 70px -30px rgba(0,0,0,.7);
+  --r:14px; --hdr:78px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',sans-serif; background:var(--bg); color:var(--ivory);
+  line-height:1.85; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+.en{font-family:'Playfair Display',serif}
+.num{font-family:'Playfair Display',serif; font-variant-numeric:lining-nums}
+h1,h2,h3{line-height:1.32; font-weight:700; letter-spacing:normal}
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+.wrap{width:min(1200px,92%); margin-inline:auto}
+.eyebrow{
+  font-family:'Playfair Display',serif; font-style:italic; font-size:1.25rem;
+  color:var(--gold); margin-bottom:.4rem; display:inline-block;
+}
+.kicker{
+  display:inline-flex; align-items:center; gap:.6rem; font-size:.68rem; font-weight:700;
+  letter-spacing:.34em; text-transform:uppercase; color:var(--gold);
+}
+.kicker::before,.kicker.c::after{content:""; width:30px; height:1px; background:var(--gold); opacity:.6}
+.sec{padding:clamp(70px,9.5vw,130px) 0}
+.sec-head{margin-bottom:3.4rem}
+.sec-head h2{font-size:clamp(2rem,4.6vw,3.2rem); margin:.6rem 0 .9rem; color:var(--ivory)}
+.sec-head h2 .it{font-family:'Playfair Display',serif; font-style:italic; font-weight:500; color:var(--gold-2)}
+.sec-head p{color:var(--ivory-soft); font-size:1.07rem; max-width:620px}
+.center{text-align:center}.center .sec-head{margin-inline:auto; max-width:680px}
+.center .kicker{justify-content:center}
+
+#pre{position:fixed; inset:0; background:var(--bg); z-index:9999; display:grid; place-items:center; transition:opacity .6s ease}
+#pre .pl{width:46px;height:46px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#prog{position:fixed; top:0; inset-inline:0; height:3px; background:linear-gradient(90deg,var(--gold),var(--gold-2)); transform:scaleX(0); transform-origin:right; z-index:1000}
+
+/* header */
+header{position:fixed; top:0; inset-inline:0; height:var(--hdr); z-index:900; display:flex; align-items:center; transition:.4s}
+header.scrolled{background:rgba(12,14,20,.82); backdrop-filter:blur(16px); box-shadow:0 1px 0 var(--line); height:64px}
+.nav{display:flex; align-items:center; justify-content:space-between; width:100%}
+.brand{display:flex; align-items:center; gap:.7rem; font-weight:800; font-size:1.2rem; color:var(--ivory)}
+.brand .mk{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:500}
+.brand small{display:block;font-size:.6rem;font-weight:500;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.links{display:flex; align-items:center; gap:2.1rem}
+.links a{font-size:.94rem; font-weight:500; color:var(--ivory-soft); transition:.25s; position:relative}
+.links a:hover{color:var(--ivory)}
+.links a::after{content:"";position:absolute;inset-inline-start:0;bottom:-6px;width:0;height:1px;background:var(--gold);transition:.3s}
+.links a:hover::after{width:100%}
+.btn{
+  display:inline-flex; align-items:center; gap:.55rem; padding:.78rem 1.7rem; border-radius:2px;
+  background:var(--gold); color:#0C0E14; font-weight:700; font-size:.94rem; transition:.3s; border:none; cursor:pointer;
+  letter-spacing:.02em;
+}
+.btn:hover{background:var(--gold-2); transform:translateY(-2px); box-shadow:0 14px 34px -12px rgba(201,162,75,.6)}
+.btn-line{background:transparent; color:var(--gold); border:1px solid var(--gold)}
+.btn-line:hover{background:var(--gold); color:#0C0E14}
+.burger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px}
+.burger span{width:26px; height:2px; background:var(--ivory); transition:.3s}
+
+.menu{position:fixed; top:0; bottom:0; right:0; left:auto; width:74%; max-width:320px; background:var(--bg-2); z-index:950; transform:translateX(106%); transition:transform .4s cubic-bezier(.6,0,.2,1); padding:5rem 2rem 2rem; box-shadow:-20px 0 60px -20px rgba(0,0,0,.6); border-inline-start:1px solid var(--line)}
+.menu.open{transform:translateX(0)}
+.menu a{display:block; padding:1rem 0; font-size:1.1rem; font-weight:500; border-bottom:1px solid var(--line); color:var(--ivory)}
+.menu .btn{margin-top:1.5rem; width:100%; justify-content:center}
+.menu-x{position:absolute; top:1.4rem; inset-inline-start:1.4rem; background:none; border:none; font-size:1.7rem; cursor:pointer; color:var(--ivory)}
+.overlay{position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:940; opacity:0; visibility:hidden; transition:.3s}
+.overlay.show{opacity:1; visibility:visible}
+
+/* hero full-bleed */
+.hero{position:relative; min-height:100vh; display:grid; place-items:center; overflow:hidden; text-align:center}
+.hero-bg{position:absolute; inset:0; z-index:0}
+.hero-bg img{width:100%; height:100%; object-fit:cover; animation:kb 28s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1.2) translate(1.5%,-1.5%)}}
+.hero-bg::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(12,14,20,.55) 0%,rgba(12,14,20,.4) 40%,rgba(12,14,20,.92) 100%)}
+.hero-bg::before{content:""; position:absolute; inset:0; z-index:2; background:radial-gradient(circle at 50% 40%,transparent 30%,rgba(12,14,20,.55) 100%)}
+.hero-inner{position:relative; z-index:3; padding:var(--hdr) 1rem 0; max-width:880px}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem); line-height:1.16; margin:1.2rem 0 1.4rem; color:#fff}
+.hero h1 .it{display:block; font-family:'Playfair Display',serif; font-style:italic; font-weight:400; color:var(--gold-2)}
+.hero p{font-size:1.15rem; color:rgba(236,234,226,.82); max-width:560px; margin:0 auto 2.3rem}
+.hero-cta{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap}
+.hero-scroll{position:absolute; bottom:2rem; inset-inline-start:50%; transform:translateX(-50%); z-index:3; color:var(--ivory-soft); font-size:.75rem; letter-spacing:.2em; text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:.5rem}
+.hero-scroll::after{content:""; width:1px; height:36px; background:linear-gradient(var(--gold),transparent); animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%,100%{transform:scaleY(.4);opacity:.4;transform-origin:top}50%{transform:scaleY(1);opacity:1;transform-origin:top}}
+/* hero progress bar */
+.hero-prog{position:absolute; bottom:0; inset-inline:0; height:3px; background:rgba(236,234,226,.12); z-index:3}
+.hero-prog i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--gold-2)); transform-origin:inline-start; animation:fill 6s linear infinite}
+@keyframes fill{from{width:0}to{width:100%}}
+
+/* trust */
+.trust{background:var(--navy); padding:1.6rem 0; border-block:1px solid rgba(201,162,75,.2)}
+.trust .wrap{display:flex; justify-content:space-around; align-items:center; gap:1.5rem; flex-wrap:wrap; text-align:center}
+.trust-item{display:flex; align-items:center; gap:.7rem}
+.trust-item .ico{color:var(--gold); font-size:1.4rem}
+.trust-item b{font-family:'Playfair Display',serif; font-size:1.5rem; line-height:1; color:#fff}
+.trust-item span{font-size:.88rem; color:var(--ivory-soft)}
+.trust-sep{width:1px; height:34px; background:rgba(236,234,226,.15)}
+
+/* about editorial */
+.about{display:grid; grid-template-columns:1fr 1.05fr; gap:clamp(2rem,5vw,5rem); align-items:center}
+.about-text .lead{font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--gold-2); font-style:italic; margin-bottom:1.2rem; line-height:1.6}
+.about-text p{color:var(--ivory-soft); margin-bottom:1.1rem; font-size:1.05rem}
+.about-imgs{position:relative}
+.about-imgs .main{border-radius:var(--r); box-shadow:var(--shadow); aspect-ratio:3/4; object-fit:cover; width:100%; border:1px solid var(--line)}
+.about-imgs .frame{position:absolute; inset:-14px; border:1px solid var(--gold); border-radius:calc(var(--r) + 6px); z-index:-1; opacity:.5}
+.stats{display:flex; gap:2.5rem; margin-top:2.2rem; flex-wrap:wrap}
+.stats div b{font-family:'Playfair Display',serif; font-size:2.3rem; color:var(--gold); display:block; line-height:1}
+.stats div span{font-size:.82rem; color:var(--ivory-soft)}
+
+/* services list editorial */
+.svc-list{border-top:1px solid var(--line)}
+.svc-row{display:grid; grid-template-columns:auto 1fr auto; gap:2rem; align-items:center; padding:2.2rem 0; border-bottom:1px solid var(--line); transition:.4s; position:relative}
+.svc-row .idx{font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--gold); width:54px}
+.svc-row .info h3{font-size:1.55rem; color:var(--ivory); margin-bottom:.3rem; transition:.3s}
+.svc-row .info p{color:var(--ivory-soft); font-size:1rem; max-width:560px}
+.svc-row .go{color:var(--gold); font-size:1.6rem; opacity:0; transform:translateX(10px); transition:.4s}
+.svc-row::before{content:""; position:absolute; inset-inline-start:0; top:0; bottom:0; width:0; background:linear-gradient(90deg,rgba(201,162,75,.08),transparent); transition:.4s; z-index:-1}
+.svc-row:hover{padding-inline:1.5rem}
+.svc-row:hover::before{width:100%}
+.svc-row:hover .info h3{color:var(--gold-2)}
+.svc-row:hover .go{opacity:1; transform:none}
+
+/* gallery */
+.gal{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:210px; gap:.9rem}
+.gal a{overflow:hidden; border-radius:10px; position:relative; cursor:pointer; border:1px solid var(--line)}
+.gal img{width:100%; height:100%; object-fit:cover; transition:.7s; filter:brightness(.92)}
+.gal a::after{content:"عرض"; position:absolute; inset:0; display:grid; place-items:center; background:rgba(12,14,20,.55); color:var(--gold-2); font-weight:700; opacity:0; transition:.35s; letter-spacing:.1em}
+.gal a:hover img{transform:scale(1.08); filter:brightness(1)}
+.gal a:hover::after{opacity:1}
+.gal .tall{grid-row:span 2}
+.gal .wide{grid-column:span 2}
+
+/* why */
+.why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.8rem}
+.why-card{padding:2.4rem 2rem; border:1px solid var(--line); border-radius:var(--r); background:var(--panel); transition:.4s; position:relative; overflow:hidden}
+.why-card::before{content:""; position:absolute; top:0; inset-inline-end:0; width:100%; height:2px; background:var(--gold); transform:scaleX(0); transform-origin:inline-end; transition:.4s}
+.why-card:hover{transform:translateY(-8px); border-color:rgba(201,162,75,.35)}
+.why-card:hover::before{transform:scaleX(1)}
+.why-card .n{font-family:'Playfair Display',serif; font-size:2.6rem; color:var(--gold); margin-bottom:.7rem; opacity:.85}
+.why-card h3{font-size:1.3rem; margin-bottom:.6rem; color:var(--ivory)}
+.why-card p{color:var(--ivory-soft); font-size:.98rem}
+
+/* reviews */
+.rev-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem}
+.rev{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:2.2rem; position:relative}
+.rev .q{font-family:'Playfair Display',serif; font-size:4.5rem; color:var(--gold); line-height:.5; position:absolute; top:1.6rem; inset-inline-end:1.6rem; opacity:.3}
+.rev .st{color:var(--gold); margin-bottom:.9rem; font-size:1.05rem}
+.rev p{color:var(--ivory-soft); font-size:1rem; position:relative; z-index:2}
+.rev .who{margin-top:1.2rem; font-weight:700; color:var(--gold-2); font-size:.9rem}
+
+/* location */
+.loc{display:grid; grid-template-columns:1fr 1.05fr; gap:3rem; align-items:stretch}
+.loc-info{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:2.4rem}
+.loc-info .row{display:flex; gap:1rem; padding:1.2rem 0; border-bottom:1px solid var(--line); align-items:flex-start}
+.loc-info .row:last-of-type{border-bottom:none}
+.loc-info .row .ic{color:var(--gold); flex-shrink:0; margin-top:3px; font-size:1.1rem}
+.loc-info .row b{display:block; color:var(--ivory); margin-bottom:.2rem}
+.loc-info .row span{color:var(--ivory-soft); font-size:.96rem}
+.loc-map{border-radius:var(--r); overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line); min-height:420px}
+.loc-map iframe{width:100%; height:100%; border:0; min-height:420px; filter:grayscale(.3) brightness(.92)}
+
+/* booking */
+.book{background:linear-gradient(180deg,var(--bg),var(--navy)); border-top:1px solid rgba(201,162,75,.2)}
+.book-grid{display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(2rem,5vw,4rem); align-items:center}
+.book-copy h2{font-size:clamp(2rem,4.3vw,3rem); margin:.5rem 0 1rem; color:#fff}
+.book-copy h2 .it{font-family:'Playfair Display',serif; font-style:italic; color:var(--gold-2)}
+.book-copy p{color:var(--ivory-soft); margin-bottom:1.6rem; font-size:1.05rem}
+.book-copy .wa{display:inline-flex; align-items:center; gap:.6rem; color:var(--gold-2); font-weight:700; font-size:1.2rem}
+.form{background:var(--panel); padding:2.4rem; border-radius:var(--r); border:1px solid var(--line); box-shadow:var(--shadow)}
+.form label{display:block; font-size:.82rem; font-weight:700; color:var(--ivory); margin-bottom:.4rem; letter-spacing:.02em}
+.field{margin-bottom:1.1rem}
+.form input,.form select,.form textarea{
+  width:100%; padding:.85rem 1rem; border:1px solid var(--line); border-radius:8px;
+  font-family:inherit; font-size:1rem; background:var(--bg); color:var(--ivory); transition:.25s;
+}
+.form input::placeholder,.form textarea::placeholder{color:var(--ivory-soft); opacity:.6}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none; border-color:var(--gold); background:var(--bg-2)}
+.form select option{background:var(--panel)}
+.form textarea{resize:vertical; min-height:80px}
+.form .btn{width:100%; justify-content:center; margin-top:.4rem}
+
+/* footer */
+footer{background:#080A0F; color:var(--ivory-soft); padding:3.8rem 0 2rem; border-top:1px solid var(--line)}
+.foot-top{display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:2rem; padding-bottom:2.6rem; border-bottom:1px solid var(--line)}
+.foot-top p{margin-top:1rem; font-size:.95rem; max-width:320px}
+.foot-col h4{color:var(--ivory); font-size:1rem; margin-bottom:1rem}
+.foot-col a{display:block; padding:.35rem 0; font-size:.92rem; transition:.25s}
+.foot-col a:hover{color:var(--gold-2)}
+.foot-bot{display:flex; justify-content:space-between; align-items:center; padding-top:1.8rem; flex-wrap:wrap; gap:1rem; font-size:.85rem}
+.foot-bot a{color:var(--gold-2); font-weight:700}
+
+.fab{position:fixed; bottom:1.5rem; inset-inline-start:1.5rem; width:58px; height:58px; border-radius:50%; background:#25D366; display:grid; place-items:center; box-shadow:0 10px 30px rgba(37,211,102,.45); z-index:800; transition:.3s; animation:pulse 2.4s infinite}
+.fab:hover{transform:scale(1.08)}
+@keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(37,211,102,.45)}50%{box-shadow:0 10px 40px rgba(37,211,102,.7)}}
+
+.rv{opacity:0; transform:translateY(40px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1; transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+#lb{position:fixed; inset:0; background:rgba(6,8,12,.95); z-index:1100; display:none; place-items:center; padding:2rem}
+#lb.on{display:grid}
+#lb img{max-width:90vw; max-height:85vh; border-radius:10px; box-shadow:0 30px 80px rgba(0,0,0,.7)}
+#lb .x{position:absolute; top:1.5rem; inset-inline-start:1.5rem; color:#fff; font-size:2.4rem; cursor:pointer; line-height:1}
+#lb .ar{position:absolute; top:50%; transform:translateY(-50%); color:#fff; font-size:2.6rem; cursor:pointer; padding:1rem; user-select:none; opacity:.7}
+#lb .ar:hover{opacity:1}
+#lb .prev{inset-inline-end:1rem}#lb .next{inset-inline-start:1rem}
+
+@media (max-width:980px){
+  .about,.loc,.book-grid{grid-template-columns:1fr}
+  .why-grid,.rev-grid{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(2,1fr); grid-auto-rows:170px}
+  .gal .wide{grid-column:span 2}
+  .links,.nav .btn{display:none}
+  .burger{display:flex}
+}
+@media (max-width:560px){
+  .trust-sep{display:none}
+  .svc-row{grid-template-columns:auto 1fr; gap:1rem}
+  .svc-row .go{display:none}
+  .gal{grid-template-columns:1fr; grid-auto-rows:200px}
+  .gal .wide,.gal .tall{grid-column:auto; grid-row:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+  .rv{opacity:1 !important; transform:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="pre"><div class="pl"></div></div>
+<div id="prog"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#home" class="brand">
+      <span class="mk en">R</span>
+      <span>رويال سبا<small class="en">Royal Spa</small></span>
+    </a>
+    <nav class="links">
+      <a href="#about">عن السبا</a>
+      <a href="#services">الخدمات</a>
+      <a href="#gallery">الأجواء</a>
+      <a href="#why">لماذا نحن</a>
+      <a href="#location">الموقع</a>
+    </nav>
+    <a href="#book" class="btn">احجز موعدك</a>
+    <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="overlay" id="ov"></div>
+<nav class="menu" id="menu">
+  <button class="menu-x" id="menuX" aria-label="إغلاق">&times;</button>
+  <a href="#about">عن السبا</a>
+  <a href="#services">الخدمات</a>
+  <a href="#gallery">معرض الأجواء</a>
+  <a href="#why">لماذا نحن</a>
+  <a href="#reviews">آراء العملاء</a>
+  <a href="#location">الموقع والدوام</a>
+  <a href="#book" class="btn">احجز موعدك</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="assets/img/royal_01.jpg" alt="سرير عناية بمنشفة رويال سبا وشموع">
+  </div>
+  <div class="hero-inner">
+    <span class="kicker c">المدينة المنورة · طريق الملك عبدالله</span>
+    <h1>تجربة عناية ملكية<span class="it en">A Royal Ritual</span></h1>
+    <p>في رويال سبا، نحوّل ساعةً من وقتك إلى طقس فاخر من الراحة والتجدّد، بأجواء هادئة ولمسات عناية لا تُنسى.</p>
+    <div class="hero-cta">
+      <a href="#book" class="btn">احجز عبر واتساب</a>
+      <a href="#services" class="btn btn-line">اكتشف الخدمات</a>
+    </div>
+  </div>
+  <div class="hero-scroll en">Scroll</div>
+  <div class="hero-prog"><i></i></div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-item"><span class="ico">★</span><div><b class="num">4.5</b> <span>من 1099 تقييم</span></div></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><span class="ico">◉</span><div><b>المدينة المنورة</b> <span>طريق الملك عبدالله · السد</span></div></div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><span class="ico">✦</span><div><b>مساج وحمام مغربي</b> <span>عناية فاخرة بالجسم والبشرة</span></div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="about-text rv">
+      <span class="kicker">عن رويال سبا</span>
+      <h2>وجهة العناية الفاخرة<br>في <span class="it">المدينة المنورة</span></h2>
+      <p class="lead">حيث تلتقي الفخامة بالهدوء، لتمنحك لحظة تستحقّينها.</p>
+      <p>رويال سبا واحة عناية راقية على طريق الملك عبدالله. صُمّمت أجواؤنا بإضاءة دافئة وتفاصيل أنيقة لتشعري بالاسترخاء من اللحظة الأولى.</p>
+      <p>نقدّم جلسات المساج والحمام المغربي والعناية بالبشرة بأيدٍ خبيرة ومنتجات مختارة بعناية، حتى تخرجي بإحساس متجدّد ونضارة تدوم.</p>
+      <div class="stats">
+        <div><b class="num">4.5</b><span>متوسط التقييم</span></div>
+        <div><b class="num">1099</b><span>تقييم وزيارة</span></div>
+        <div><b class="num">5</b><span>تجارب عناية</span></div>
+      </div>
+    </div>
+    <div class="about-imgs rv d1">
+      <span class="frame"></span>
+      <img class="main" src="assets/img/royal_09.jpg" alt="غرفة عناية في رويال سبا بإضاءة دافئة">
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">قائمة العناية</span>
+      <h2>تجارب <span class="it">مختارة</span> بعناية</h2>
+      <p>كل تجربة صُمّمت لتمنحك راحة حقيقية. اختر ما يناسبك أو اجمعها في باقة.</p>
+    </div>
+    <div class="svc-list">
+      <a href="#book" class="svc-row rv">
+        <span class="idx num">01</span>
+        <div class="info"><h3>مساج استرخائي</h3><p>حركات هادئة وزيوت مهدّئة تُذيب التوتر وتعيد التوازن للجسم والذهن.</p></div>
+        <span class="go">←</span>
+      </a>
+      <a href="#book" class="svc-row rv">
+        <span class="idx num">02</span>
+        <div class="info"><h3>حمام مغربي</h3><p>طقوس تنظيف وتقشير تقليدية تترك البشرة نقيّة، ناعمة ومتجدّدة بانتعاش يدوم.</p></div>
+        <span class="go">←</span>
+      </a>
+      <a href="#book" class="svc-row rv">
+        <span class="idx num">03</span>
+        <div class="info"><h3>عناية بالبشرة</h3><p>جلسات عناية بالوجه بمنتجات مختارة تنظّف وترطّب وتمنح بشرتك إشراقة طبيعية.</p></div>
+        <span class="go">←</span>
+      </a>
+      <a href="#book" class="svc-row rv">
+        <span class="idx num">04</span>
+        <div class="info"><h3>باديكير</h3><p>عناية متكاملة بالأقدام، تنظيف وترطيب وتدليل لإحساس بالنعومة والاهتمام.</p></div>
+        <span class="go">←</span>
+      </a>
+      <a href="#book" class="svc-row rv">
+        <span class="idx num">05</span>
+        <div class="info"><h3>باقات رويال</h3><p>اجمع بين المساج والحمام المغربي والعناية بالبشرة في تجربة عناية كاملة.</p></div>
+        <span class="go">←</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kicker">معرض الأجواء</span>
+      <h2>لمحات من <span class="it">رويال سبا</span></h2>
+      <p>أجواء وتفاصيل من داخل السبا. اضغط الصورة لعرضها بالحجم الكامل.</p>
+    </div>
+    <div class="gal rv">
+      <a class="tall" data-lb><img src="assets/img/royal_01.jpg" alt="منشفة رويال سبا وشموع"></a>
+      <a class="wide" data-lb><img src="assets/img/royal_09.jpg" alt="غرفة عناية بمرآة دائرية وشموع"></a>
+      <a data-lb><img src="assets/img/royal_03.jpg" alt="تفاصيل العناية"></a>
+      <a data-lb><img src="assets/img/royal_04.jpg" alt="أجواء السبا"></a>
+      <a class="wide" data-lb><img src="assets/img/royal_06.jpg" alt="ركن العناية"></a>
+      <a data-lb><img src="assets/img/royal_13.jpg" alt="تفاصيل رويال سبا"></a>
+      <a data-lb><img src="assets/img/royal_12.jpg" alt="واجهة رويال سبا"></a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker c">لماذا رويال سبا</span>
+      <h2>تفاصيل تصنع <span class="it">الفرق</span></h2>
+      <p>ثلاثة أسباب تجعل زيارتك لنا تجربة مختلفة.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card rv">
+        <div class="n num">01</div>
+        <h3>أجواء فاخرة وهادئة</h3>
+        <p>غرف أنيقة بإضاءة دافئة وعناية بالخصوصية لتستمتعي بجلستك في سكون تام.</p>
+      </div>
+      <div class="why-card rv d1">
+        <div class="n num">02</div>
+        <h3>أيدٍ خبيرة</h3>
+        <p>فريق متمرّس يقدّم المساج والحمام المغربي بإتقان يمنحك راحة حقيقية.</p>
+      </div>
+      <div class="why-card rv d2">
+        <div class="n num">03</div>
+        <h3>ثقة 1099 زائر</h3>
+        <p>تقييم 4.5 يعكس رضا مئات الزوّار عن تجربتهم في رويال سبا بالمدينة المنورة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker c">آراء العملاء</span>
+      <h2>كلماتٌ من <span class="it">زوّارنا</span></h2>
+      <p>انطباعات حقيقية تركها زوّار رويال سبا على خرائط جوجل.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev rv">
+        <span class="q en">”</span>
+        <div class="st">★★★★★</div>
+        <p>مكان هادئ ونظيف والاهتمام بالتفاصيل واضح. الحمام المغربي تجربة ممتازة وخرجت بإحساس انتعاش.</p>
+        <div class="who">زائرة · خرائط جوجل</div>
+      </div>
+      <div class="rev rv d1">
+        <span class="q en">”</span>
+        <div class="st">★★★★★</div>
+        <p>المساج كان مريح جداً والأجواء راقية والتعامل لطيف من أول لحظة. بأعيد الزيارة أكيد.</p>
+        <div class="who">زائرة · خرائط جوجل</div>
+      </div>
+      <div class="rev rv d2">
+        <span class="q en">”</span>
+        <div class="st">★★★★☆</div>
+        <p>تجربة جميلة وعناية ممتازة بالبشرة. الموقع سهل الوصول على طريق الملك عبدالله. أنصح بزيارته.</p>
+        <div class="who">زائرة · خرائط جوجل</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="sec" id="location" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="kicker c">الموقع والدوام</span>
+      <h2>تفضّل <span class="it">بزيارتنا</span></h2>
+    </div>
+    <div class="loc">
+      <div class="loc-info rv">
+        <div class="row">
+          <span class="ic">◉</span>
+          <div><b>العنوان</b><span>طريق الملك عبدالله، حي السد، المدينة المنورة، المملكة العربية السعودية</span></div>
+        </div>
+        <div class="row">
+          <span class="ic">◷</span>
+          <div><b>ساعات العمل</b><span>يومياً · يُفضّل الحجز المسبق عبر واتساب لضمان موعدك</span></div>
+        </div>
+        <div class="row">
+          <span class="ic">✆</span>
+          <div><b>واتساب للحجز</b><span dir="ltr" style="display:inline-block">+966 56 733 3100</span></div>
+        </div>
+        <div class="row">
+          <span class="ic">✦</span>
+          <div><b>الخدمات</b><span>مساج · حمام مغربي · عناية بالبشرة · باديكير · باقات رويال</span></div>
+        </div>
+        <a href="#book" class="btn" style="margin-top:1.6rem">احجز موعدك الآن</a>
+      </div>
+      <div class="loc-map rv d1">
+        <iframe loading="lazy" title="موقع رويال سبا" src="https://www.google.com/maps?q=Royal%20Spa%20King%20Abdullah%20Road%20Madinah&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="sec book" id="book">
+  <div class="wrap book-grid">
+    <div class="book-copy rv">
+      <span class="kicker">الحجز</span>
+      <h2>احجز <span class="it">لحظتك</span><br>في رويال سبا</h2>
+      <p>عبّئ النموذج وسيصلنا طلبك مباشرة على واتساب لتأكيد الموعد الأنسب لك.</p>
+      <a href="https://wa.me/966567333100" target="_blank" rel="noopener" class="wa"><span>✆</span> <span dir="ltr">+966 56 733 3100</span></a>
+    </div>
+    <form class="form rv d1" id="bform">
+      <div class="field">
+        <label for="name">الاسم</label>
+        <input type="text" id="name" placeholder="اكتب اسمك">
+      </div>
+      <div class="field">
+        <label for="service">الخدمة</label>
+        <select id="service">
+          <option>مساج</option>
+          <option>حمام مغربي</option>
+          <option>عناية بالبشرة</option>
+          <option>باديكير</option>
+          <option>باكج</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="date">التاريخ المفضّل</label>
+        <input type="date" id="date">
+      </div>
+      <div class="field">
+        <label for="notes">ملاحظة</label>
+        <textarea id="notes" placeholder="أي تفاصيل تحب إضافتها"></textarea>
+      </div>
+      <button type="submit" class="btn">إرسال عبر واتساب</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a href="#home" class="brand">
+          <span class="mk en">R</span>
+          <span>رويال سبا<small class="en">Royal Spa</small></span>
+        </a>
+        <p>وجهة العناية الفاخرة في المدينة المنورة. مساج، حمام مغربي، عناية بالبشرة وباقات رويال في أجواء راقية وهادئة.</p>
+      </div>
+      <div class="foot-col">
+        <h4>روابط سريعة</h4>
+        <a href="#about">عن السبا</a>
+        <a href="#services">الخدمات</a>
+        <a href="#gallery">معرض الأجواء</a>
+        <a href="#book">الحجز</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصل</h4>
+        <a href="https://wa.me/966567333100" target="_blank" rel="noopener" dir="ltr" style="text-align:start">+966 56 733 3100</a>
+        <a href="#location">المدينة المنورة · طريق الملك عبدالله</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span class="num" id="yr"></span> رويال سبا · جميع الحقوق محفوظة</span>
+      <span>تصميم الموقع: <a href="https://az212z.github.io/ali-design/#services" target="_blank" rel="noopener">وَقْع · علي</a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/966567333100" target="_blank" rel="noopener" class="fab" aria-label="واتساب">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.978-1.207zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div id="lb">
+  <span class="x">&times;</span>
+  <span class="ar prev">›</span>
+  <img id="lbimg" src="" alt="">
+  <span class="ar next">‹</span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  window.addEventListener('load',function(){
+    var p=document.getElementById('pre');
+    if(p){p.style.opacity='0'; setTimeout(function(){p.style.display='none'},600);}
+  });
+  setTimeout(function(){var p=document.getElementById('pre'); if(p){p.style.display='none';}},3000);
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  var hdr=document.getElementById('hdr');
+  function onScroll(){ if(window.scrollY>40)hdr.classList.add('scrolled'); else hdr.classList.remove('scrolled'); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement; var sc=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    prog.style.transform='scaleX('+(sc||0)+')';
+  },{passive:true});
+
+  var menu=document.getElementById('menu'),ov=document.getElementById('ov'),
+      burger=document.getElementById('burger'),menuX=document.getElementById('menuX');
+  function openM(){menu.classList.add('open');ov.classList.add('show');}
+  function closeM(){menu.classList.remove('open');ov.classList.remove('show');}
+  burger.addEventListener('click',openM);
+  menuX.addEventListener('click',closeM);
+  ov.addEventListener('click',closeM);
+
+  function headerH(){return hdr.classList.contains('scrolled')?64:78;}
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');
+      if(id==='#'||id.length<2)return;
+      var t=document.querySelector(id);
+      if(!t)return;
+      e.preventDefault();
+      closeM();
+      var y=t.getBoundingClientRect().top+window.pageYOffset-headerH()+1;
+      var prevB=document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior='auto';
+      window.scrollTo(0,y);
+      requestAnimationFrame(function(){window.scrollTo(0,y);});
+      setTimeout(function(){document.documentElement.style.scrollBehavior=prevB;},50);
+    });
+  });
+
+  function showAll(){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});}
+  try{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+  }catch(e){showAll();}
+  setTimeout(showAll,2600);
+  if(location.hash==='#book'){var b=document.getElementById('book'); if(b)b.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});}
+
+  var f=document.getElementById('bform');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('name').value.trim();
+    if(!name){alert('فضلاً اكتب اسمك أولاً'); document.getElementById('name').focus(); return;}
+    var service=document.getElementById('service').value;
+    var date=document.getElementById('date').value||'غير محدّد';
+    var notes=document.getElementById('notes').value.trim()||'لا يوجد';
+    var msg='السلام عليكم، حابة أحجز موعد:\nالاسم: '+name+'\nالخدمة: '+service+'\nالتاريخ: '+date+'\nملاحظة: '+notes;
+    window.open('https://wa.me/966567333100?text='+encodeURIComponent(msg),'_blank');
+  });
+
+  var imgs=[].slice.call(document.querySelectorAll('.gal [data-lb] img'));
+  var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),idx=0;
+  function show(i){idx=(i+imgs.length)%imgs.length; lbimg.src=imgs[idx].src; lbimg.alt=imgs[idx].alt;}
+  imgs.forEach(function(im,i){im.parentElement.addEventListener('click',function(){show(i);lb.classList.add('on');});});
+  lb.querySelector('.x').addEventListener('click',function(){lb.classList.remove('on');});
+  lb.querySelector('.prev').addEventListener('click',function(){show(idx+1);});
+  lb.querySelector('.next').addEventListener('click',function(){show(idx-1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('on');});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')lb.classList.remove('on');
+    if(e.key==='ArrowLeft')show(idx-1);
+    if(e.key==='ArrowRight')show(idx+1);
+  });
+})();
+</script>
+</body>
+</html>
